@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaylee Tran - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            color: white;
+            min-height: 100vh;
+            opacity: 1;
+            animation: pageEnter 0.8s ease-out;
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 50px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-area h1 {
+            color: #D4AF37;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin: 0;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+            }
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-nav a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #D4AF37;
+            transition: width 0.3s ease;
+        }
+
+        .main-nav a:hover {
+            color: #D4AF37;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: #D4AF37;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            animation: slideInLeft 0.8s ease-out 0.3s both;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #E6E6FA;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+            font-weight: 300;
+            animation: slideInRight 0.8s ease-out 0.4s both;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .description {
+            font-size: 1.1rem;
+            color: #b3b3b3;
+            max-width: 700px;
+            margin: 0 0 50px 0;
+            line-height: 1.8;
+            animation: fadeIn 0.8s ease-out 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .gallery-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .gallery-category {
+            text-align: center;
+            animation: zoomIn 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .gallery-category:nth-child(1) {
+            animation-delay: 0.6s;
+        }
+
+        .gallery-category:nth-child(2) {
+            animation-delay: 0.7s;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            color: #D4AF37;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .gallery-preview {
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+            margin-bottom: 20px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(212, 175, 55, 0.1) 50%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .gallery-preview:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.3);
+            border-color: rgba(212, 175, 55, 0.6);
+        }
+
+        .gallery-preview:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-preview:hover img {
+            transform: scale(1.08);
+        }
+
+        .view-btn {
+            display: inline-block;
+            padding: 12px 35px;
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            text-decoration: none;
+            border-radius: 30px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .view-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #D4AF37;
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .view-btn:hover {
+            color: #000;
+            left: 0;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .view-btn:hover::before {
+            left: 0;
+        }
+
+        a {
+            transition: all 0.3s ease;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #555;
+            font-size: 0.85rem;
+            animation: fadeIn 0.8s ease-out 0.9s both;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-showcase {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .top-bar {
+                padding: 20px 30px;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .main-nav ul {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="logo-area">
+            <h1>KAYLEE TRAN</h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="design.html">Design</a></li>
+                <li><a href="photography.html">Photography</a></li>
+                <li><a href="contacts.html">Contacts</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="container">
+        <h1>Portfolio</h1>
+        <p class="subtitle">Creative & Photography</p>
+        <p class="description">Welcome to my portfolio. Explore my collection of digital designs and photography work, featuring creative illustrations, cinematic collages, and striking architectural captures.</p>
+        
+        <div class="gallery-showcase">
+            <div class="gallery-category">
+                <h2 class="category-title">Design</h2>
+                <div class="gallery-preview">
+                    <img src="coolflowerdesigns.png" alt="Design Preview">
+                </div>
+                <a href="design.html" class="view-btn">View All Designs</a>
+            </div>
+            
+            <div class="gallery-category">
+                <h2 class="category-title">Photography</h2>
+                <div class="gallery-preview">
+                    <img src="anhlyportrait.jpeg" alt="Photography Preview">
+                </div>
+                <a href="photography.html" class="view-btn">View All Photos</a>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; margin-top: 60px;">
+            <div class="gallery-category" style="max-width: 50%;">
+                <h2 class="category-title">Get In Touch</h2>
+                <div class="gallery-preview">
+                    <img src="Picofme.JPG" alt="Kaylee Tran">
+                </div>
+                <a href="contacts.html" class="view-btn">Contact Me</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Kaylee Tran. All rights reserved.</p>
+    </footer>
+</body>
+</html>

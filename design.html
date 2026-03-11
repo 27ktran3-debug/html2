@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design - Kaylee Tran</title>
+    <link rel="stylesheet" href="styled.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="logo-area">
+            <h1>KAYLEE TRAN</h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li class="active"><a href="design.html">Design</a></li>
+                <li><a href="photography.html">Photography</a></li>
+                <li><a href="contacts.html">Contacts</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <header class="page-header">
+        <h1>Design Portfolio</h1>
+        <h3>Creative & Digital Art</h3>
+        <p>Explore my collection of unique and innovative designs, ranging from vibrant digital illustrations to cinematic celebrity collages.</p>
+    </header>
+
+    <div class="gallery-container">
+        <div class="slider-wrapper">
+            <button class="nav-btn" id="prevBtn">&lt;</button>
+            
+            <div class="slide active-slide" id="slide1">
+                <img src="celebritycollagebillieilish.png" alt="Billie Eilish Collage">
+            </div>
+            <div class="slide" id="slide2">
+                <img src="celebritycollagethemarias.png" alt="The Marias Underwater">
+            </div>
+            <div class="slide" id="slide3">
+                <img src="celebritycollagethemarias2.png" alt="The Marias Red Collage">
+            </div>
+            <div class="slide" id="slide4">
+                <img src="coolflowerdesigns.png" alt="Cool Flower Designs">
+            </div>
+            <div class="slide" id="slide5">
+                <img src="coolshapedesigns.png" alt="Cool Shape Designs">
+            </div>
+            <div class="slide" id="slide6">
+                <img src="cubism.png" alt="Cubism Art">
+            </div>
+            <div class="slide" id="slide7">
+                <img src="digitalart.png" alt="Digital Landscape Painting">
+            </div>
+            <div class="slide" id="slide8">
+                <img src="gradientsdesign.png" alt="Fluid Gradients">
+            </div>
+            <div class="slide" id="slide9">
+                <img src="landscapedesign.png" alt="Vector Landscape">
+            </div>
+            <div class="slide" id="slide10">
+                <img src="treedesign.png" alt="Watercolor Tree Design">
+            </div>
+
+            <button class="nav-btn" id="nextBtn">&gt;</button>
+        </div>
+
+        <div class="lightbox" id="lightbox">
+            <img class="lightbox-content" src="" alt="">
+            <span class="lightbox-close">&times;</span>
+        </div>
+
+        <div class="info-wrapper">
+            <div class="slide-info active-info" id="info1">
+                <h2>Billie Eilish Editorial</h2>
+                <p>A vivid digital collage capturing the essence of Billie Eilish with striking red and black contrasts.</p>
+                <a href="#" class="btn-view">View Details</a>
+            </div>
+            <div class="slide-info" id="info2">
+                <h2>The Marías: Submerged</h2>
+                <p>A moody, deep-blue composition blending portraiture with a dreamlike, underwater band aesthetic.</p>
+                <a href="#" class="btn-view">View Details</a>
+            </div>
+            <div class="slide-info" id="info3">
+                <h2>The Marías: Cinematic Red</h2>
+                <p>A dramatic, cinematic collage featuring deep crimson textures and sharp portrait compositions.</p>
+                <a href="#" class="btn-view">View Details</a>
+            </div>
+            <div class="slide-info" id="info4">
+                <h2>Abstract Floral Vectors</h2>
+                <p>A vibrant collection of geometric and abstract floral designs utilizing dynamic gradients and symmetry.</p>
+                <a href="#" class="btn-view">View Details</a>
+            </div>
+            <div class="slide-info" id="info5">
+                <h2>Geometric Starbursts</h2>
+                <p>Intricate, multi-colored vector shapes exploring mathematical symmetry and digital wireframe aesthetics.</p>
+                <a href="#" class="btn-view">View Details</a>
+            </div>
+            <div class="slide-info" id="info6">
+                <h2>Modern Cubism</h2>
+                <p>A bold, fragmented abstract piece playing with sharp angles, contrasting colors, and hidden features.</p>
+                <a href="#" class="btn-view">View Details</a>
+            </div>
+            <div class="slide-info" id="info7">
+                <h2>Impressionist Landscape</h2>
+                <p>A serene digital painting of a tranquil marsh and mountain range, utilizing textured brushstrokes.</p>
+                <a href="#" class="btn-view">View Details</a>
+            </div>
+            <div class="slide-info" id="info8">
+                <h2>Fluid Gradients</h2>
+                <p>A smooth, ambient mesh gradient design blending soft lavender and deep purple tones.</p>
+                <a href="#" class="btn-view">View Details</a>
+            </div>
+            <div class="slide-info" id="info9">
+                <h2>Vector Mountain Vista</h2>
+                <p>A clean, minimalist vector illustration of a sunny mountain valley and flowing river.</p>
+                <a href="#" class="btn-view">View Details</a>
+            </div>
+            <div class="slide-info" id="info10">
+                <h2>Autumn Silhouette</h2>
+                <p>A beautiful fusion of stark black tree silhouettes and vibrant, watercolor-style splatter leaves.</p>
+                <a href="#" class="btn-view">View Details</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Kaylee Tran. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const infos = document.querySelectorAll('.slide-info');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function showSlide(index) {
+            // Remove active class from all
+            slides.forEach(slide => slide.classList.remove('active-slide'));
+            infos.forEach(info => info.classList.remove('active-info'));
+            
+            // Add active class to current
+            slides[index].classList.add('active-slide');
+            infos[index].classList.add('active-info');
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        });
+
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxContent = document.querySelector('.lightbox-content');
+        const lightboxClose = document.querySelector('.lightbox-close');
+        const galleryImgs = document.querySelectorAll('.slide img');
+
+        galleryImgs.forEach(img => {
+            img.addEventListener('click', function() {
+                lightboxContent.src = this.src;
+                lightbox.classList.add('active');
+            });
+        });
+
+        lightboxClose.addEventListener('click', function() {
+            lightbox.classList.remove('active');
+        });
+
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
